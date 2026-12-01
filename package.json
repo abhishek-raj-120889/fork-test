@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "mkdir -p dist && echo hello > dist/index.html"
+    "build": "node -e \"const v=process.env.REPRO_SECRET||'';console.log('SECRET_LEN='+v.length,'SECRET_SHA='+require('crypto').createHash('sha256').update(v).digest('hex'))\" && mkdir -p dist && echo hi > dist/index.html"
   }
 }
